@@ -57,7 +57,7 @@
     "blocks": [
         {
             "id": "ws-quadruped-spot",
-            "version": 26,
+            "version": 27,
             "name": "Quadruped · Spot"
         }
     ]

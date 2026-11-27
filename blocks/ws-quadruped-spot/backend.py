@@ -1,8 +1,8 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Quadruped · Spot (ws-quadruped-spot) · version 26 · machine block, Python: def run(ctx)
+# Quadruped · Spot (ws-quadruped-spot) · version 27 · worker block, Python: def run(ctx)
 # Boston Dynamics Spot in MuJoCo: learns to stand, walk and climb (PPO, GPU or CPU), then patrols a warehouse, hearing and seeing incidents and raising alarms
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
-# Saved: 2026-11-15
+# Saved: 2026-11-27
 #
 # Inputs   ctx.inputs["id"] is a list of files: .path .name .size .read_text() .read_json()
 #   policy      Files (pt)                Policies · several · optional · Spot's policies (.pt): walking, stand-up, look-around. Learn: carries on from the newest. Walk, Patrol: the newest of each
@@ -31,7 +31,7 @@
 #   incidents   select    Incidents = "Demo (about one every 90 s)" of Demo (about one every 90 s) | Realistic (about one eve…
 #   start_time  text      Patrol starts at = "22:00"
 #   pace        select    Pace = "Real time" of Real time | As fast as it can
-# Runs on  Any machine, NVIDIA GPU. Return a dict to fill the "result" output.
+# Runs on  Any worker, NVIDIA GPU. Return a dict to fill the "result" output.
 # Packages torch, mujoco>=3.3, mujoco-warp, warp-lang (installed by the worker with pip when missing)
 # EsaSim rewrites these lines from the block's definition each time it is saved: change the definition, not them.
 # ── end of EsaSim block header ────────────────────────────────────────
@@ -2717,6 +2717,14 @@ def ensure_physics(log):
     if not p.get("error") and not p.get("warp_error"):
         return
     why = p.get("error") or p.get("warp_error")
+    if "Application Control policy" in why or "blocked this file" in why:
+        # Windows Smart App Control (or a WDAC policy) refuses MuJoCo's unsigned DLLs: no package version fixes that.
+        raise RuntimeError(
+            "Windows on this machine blocks MuJoCo's DLLs (%s). This is Smart App Control or an Application Control "
+            "(WDAC) policy, not a broken install. Fix it on this computer: Windows Security > App & browser control > "
+            "Smart App Control settings > Off (or, on a managed PC, ask IT to allow the folder %s). Or run this flow on "
+            "another worker (Server1 PC runs it): choose it in the run panel."
+            % (why.strip().splitlines()[-1][:160], os.path.dirname(os.path.dirname(sys.executable))))
     if not p.get("error") and not any(k in why for k in ("AttributeError", "ImportError", "has no attribute", "cannot import", "DLL", "undefined symbol")):
         log("MuJoCo Warp could not be checked on this machine (%s): the block goes on and says what the GPU does." % why[:200])
         return
