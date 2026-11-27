@@ -6,7 +6,7 @@
     "name": "3 · Learn to look around",
     "description": "Standing with its feet planted, Spot learns to aim its front cameras with its legs: body up, down, left, right and lower.",
     "published_version": 1,
-    "updated": "2026-11-18 23:37:04",
+    "updated": "2026-11-27 06:02:27",
     "graph": {
         "nodes": [
             {
@@ -222,7 +222,44 @@
         ],
         "notes": [],
         "dash": {
-            "items": []
+            "items": {
+                "view": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 12,
+                    "h": 12
+                },
+                "cam_eyes": {
+                    "x": 0,
+                    "y": 12,
+                    "w": 12,
+                    "h": 12
+                },
+                "cam_side": {
+                    "x": 0,
+                    "y": 24,
+                    "w": 12,
+                    "h": 12
+                },
+                "numbers": {
+                    "x": 0,
+                    "y": 36,
+                    "w": 4,
+                    "h": 5
+                },
+                "score": {
+                    "x": 4,
+                    "y": 36,
+                    "w": 6,
+                    "h": 7
+                },
+                "errors": {
+                    "x": 0,
+                    "y": 43,
+                    "w": 6,
+                    "h": 7
+                }
+            }
         }
     }
 }
